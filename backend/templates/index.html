@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>吊篮钢缆监测看板</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5/dist/echarts.min.js"></script>
+  </head>
+  <body>
+    <main class="layout">
+      <section class="hero">
+        <div>
+          <p class="eyebrow">BASKET MONITORING PROTOTYPE</p>
+          <h1>电动吊篮钢缆监测看板</h1>
+          <p class="hero-copy">
+            这个页面是给答辩和联调用的最小可演示版本，能直接看到设备状态、最近曲线和报警记录。
+          </p>
+        </div>
+        <div class="hero-status">
+          <span id="global-status-badge" class="badge good">GOOD</span>
+          <p id="global-status-text">等待设备数据</p>
+        </div>
+      </section>
+
+      <section class="grid">
+        <article class="card span-2">
+          <div class="card-header">
+            <h2>设备状态</h2>
+            <select id="device-select"></select>
+          </div>
+          <div class="stats" id="stats"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>最近报警</h2>
+          </div>
+          <div id="alerts" class="alerts"></div>
+        </article>
+
+        <article class="card span-2">
+          <div class="card-header">
+            <h2>趋势曲线</h2>
+            <select id="metric-select">
+              <option value="tension">张力</option>
+              <option value="vibration_rms">振动</option>
+              <option value="tilt_angle">倾角</option>
+              <option value="humidity">湿度</option>
+              <option value="motor_current">电流</option>
+              <option value="health_score">健康评分</option>
+            </select>
+          </div>
+          <div id="chart" class="chart"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <h2>项目提示</h2>
+          </div>
+          <ul class="tips">
+            <li>没有硬件时先运行模拟脚本，先把演示闭环跑通。</li>
+            <li>报警规则在 `backend/rules.py`，后续可以按你的测试数据微调。</li>
+            <li>当你接入真实 ESP32 后，只要向 `/api/ingest` 发 JSON 即可。</li>
+          </ul>
+        </article>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+  </html>
+
